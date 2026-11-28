@@ -130,30 +130,24 @@
   .story-list .art { position: relative; inset: auto; aspect-ratio: 10/11; margin: 1rem; }
   .story-list .text-page { position: relative; padding: 0 1.6rem 2rem; }
 
-  /* FOTOS · CARRETE */
+  /* FOTOS · POLAROIDS CON CHINCHETAS (carrusel con inercia) */
   #fotos { overflow-x: clip; }
-  .reel { isolation: isolate; --fw: min(300px, 62vw); --fh: calc(var(--fw) * 4 / 3); --step: calc(var(--fw) + 26px); position: relative; margin: 0 calc(50% - 50vw); outline-offset: -4px; }
-  .strip { position: relative; height: calc(var(--fh) + 96px); background: #2b2a27; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-  .strip::before, .strip::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; z-index: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14'%3E%3Crect x='6' y='1' width='18' height='12' rx='3' fill='%23faf7f2'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position-x: var(--hx, 0px); transition: background-position-x .8s cubic-bezier(.45,.05,.2,1); }
-  .strip::before { top: 16px; }
-  .strip::after { bottom: 16px; }
-  .frame { position: absolute; top: 48px; left: 50%; width: var(--fw); height: var(--fh); margin-left: calc(var(--fw) / -2); padding: 0; border: 0; background: #111; cursor: pointer; transition: transform .8s cubic-bezier(.45,.05,.2,1), opacity .8s ease, filter .8s ease; }
-  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
-  .frame.is-active { cursor: zoom-in; }
-  .frame.is-far { visibility: hidden; transition: none; }
-  .reel-btn { position: absolute; top: calc((var(--fh) + 96px) / 2); transform: translate(-50%, -50%); z-index: 5; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; opacity: .85; cursor: pointer; display: grid; place-items: center; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); transition: opacity .2s, transform .2s; }
-  .reel-btn:hover { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
-  .reel-btn svg { width: 30px; height: 30px; stroke-width: 2.8; }
-  /* centradas en el hueco entre la foto activa y la vecina (escalada a .86) */
-  .reel-prev { left: calc(50% - var(--fw) * .535 - 13px); }
-  .reel-next { left: calc(50% + var(--fw) * .535 + 13px); right: auto; }
-  .reel-meta { display: flex; align-items: center; justify-content: center; gap: 1.4rem; margin-top: 1.2rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-  .reel-meta button { background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent-dark); cursor: pointer; border-bottom: 1px solid var(--accent); padding: 0 0 2px; }
-  .reel-bar { height: 2px; background: var(--line); margin: .9rem auto 0; width: min(300px, 70vw); overflow: hidden; }
-  .reel-bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
-  .reel-bar i.run { animation: reelbar 5s linear forwards; }
-  @keyframes reelbar { to { transform: scaleX(1); } }
-  @media (prefers-reduced-motion: reduce) { .frame, .strip::before, .strip::after { transition-duration: .01ms !important; } }
+  .wall { --pw: min(250px, 64vw); position: relative; margin: 0 calc(50% - 50vw); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline-offset: -4px; }
+  .wall.grabbing { cursor: grabbing; }
+  .track { position: relative; display: flex; align-items: flex-start; gap: 2.2rem; padding: 2.2rem calc(50% - var(--pw) / 2) 2.6rem; will-change: transform; }
+  .pola { position: relative; flex: 0 0 var(--pw); display: block; padding: 12px 12px 46px; border: 0; background: #fff; cursor: inherit; box-shadow: 0 2px 3px rgba(60,50,30,.12), 0 14px 28px rgba(60,50,30,.2); transform: rotate(calc(var(--r, 0deg) + var(--v, 0) * 1deg)); transform-origin: 50% 0; transition: scale .3s ease, box-shadow .3s ease; }
+  .pola:nth-child(8n+1) { --r: -3deg; } .pola:nth-child(8n+2) { --r: 2deg; } .pola:nth-child(8n+3) { --r: -1.5deg; } .pola:nth-child(8n+4) { --r: 3deg; }
+  .pola:nth-child(8n+5) { --r: 1deg; } .pola:nth-child(8n+6) { --r: -2.5deg; } .pola:nth-child(8n+7) { --r: 2.5deg; } .pola:nth-child(8n) { --r: -1deg; }
+  .pola:nth-child(3n+2) { margin-top: 1.4rem; }
+  .pola:hover, .pola:focus-visible { scale: 1.03; box-shadow: 0 3px 5px rgba(60,50,30,.15), 0 22px 40px rgba(60,50,30,.28); }
+  .pola img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--bg2); pointer-events: none; -webkit-user-drag: none; }
+  .pola::before { content: ''; position: absolute; top: -10px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 3; background: radial-gradient(circle at 35% 30%, #d9806f 0 18%, #b5483a 45%, #8a3228 100%); box-shadow: 2px 5px 6px rgba(0,0,0,.3); }
+  .pola:nth-child(even)::before { background: radial-gradient(circle at 35% 30%, #9fb086 0 18%, #66724f 45%, #4f5a3c 100%); }
+  .wall-nav { display: flex; align-items: center; justify-content: center; gap: 1.4rem; margin-top: .6rem; }
+  .wall-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--accent-dark); cursor: pointer; display: grid; place-items: center; transition: background .2s, border-color .2s; }
+  .wall-btn:hover { border-color: var(--accent); background: #fff; }
+  .wall-btn svg { width: 20px; height: 20px; }
+  .wall-count { min-width: 4.5rem; text-align: center; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
   .lightbox { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(30,28,24,.92); padding: 1rem; cursor: zoom-out; }
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -269,7 +263,8 @@
     <div class="wrap">
       <p class="eyebrow reveal">Algunos momentos por el camino</p>
       <h2 class="reveal">Nosotros</h2>
-      <div class="reel" id="reel" role="region" aria-roledescription="carrusel" aria-label="Fotos de nosotros"></div>
+      <div class="wall" id="wall" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Fotos de nosotros: desliza o usa las flechas"><div class="track" id="track"></div></div>
+      <div class="wall-nav"><button type="button" class="wall-btn" id="wall-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wall-count" id="wall-count" aria-live="polite"></span><button type="button" class="wall-btn" id="wall-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 
@@ -672,7 +667,7 @@
   lb.addEventListener('click', () => lb.classList.remove('open'));
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-  /* ================= CARRETE DE FOTOS ================= */
+  /* ================= FOTOS EN POLAROID ================= */
   const photos = [
     ['foto3', 'Idoia y Alejandro abrazados junto al mar'], ['foto11', 'Idoia y Alejandro abrazados en una terraza junto a un río'],
     ['foto2', 'Idoia y Alejandro abrazados en una foto analógica'], ['foto15', 'Idoia y Alejandro besándose en una playa de arena oscura'],
@@ -683,73 +678,85 @@
     ['foto7', 'Idoia besando a Alejandro en la mejilla'], ['foto10', 'Idoia y Alejandro de noche, mirando juntos el móvil'],
   ].map(([f, alt]) => ({ src: `fotos/${f}.jpg`, alt }));
   (() => {
-    const reel = $('#reel'); if (!reel) return;
-    const n = photos.length, INTERVAL = 5000;
-    const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-    reel.innerHTML = `<div class="strip" id="strip">${photos.map((p, i) => `<button type="button" class="frame" data-i="${i}" aria-label="Foto ${i + 1} de ${n}"><img src="${p.src}" alt="${p.alt}" decoding="async" draggable="false"></button>`).join('')}</div>
-      <button type="button" class="reel-btn reel-prev" aria-label="Foto anterior">${chev('M15 5l-7 7 7 7')}</button>
-      <button type="button" class="reel-btn reel-next" aria-label="Foto siguiente">${chev('M9 5l7 7-7 7')}</button>
-      <div class="reel-meta"><span id="reel-count" aria-live="polite"></span><button type="button" id="reel-toggle"></button></div>
-      <div class="reel-bar" aria-hidden="true"><i id="reel-run"></i></div>`;
-    const strip = $('#strip'), frames = $$('.frame', reel), count = $('#reel-count'), toggle = $('#reel-toggle'), run = $('#reel-run');
-    let active = 0, playing = !reducedMq.matches, hovering = false, visible = true, hx = 0;
-    const stepPx = () => frames[0].offsetWidth + 26;
-
-    function layout() {
-      frames.forEach((f, i) => {
-        let off = ((i - active) % n + n) % n; if (off > n / 2) off -= n;
-        const a = Math.abs(off), act = off === 0;
-        f.style.transform = `translateX(${off * stepPx()}px) scale(${act ? 1 : .86})`;
-        f.style.opacity = a === 0 ? 1 : a === 1 ? .55 : a === 2 ? .28 : 0;
-        f.style.filter = act ? 'none' : 'grayscale(.5) brightness(.8)';
-        f.style.zIndex = 10 - a;
-        f.classList.toggle('is-active', act);
-        f.classList.toggle('is-far', a > 3);
-        f.tabIndex = act ? 0 : -1;
-        f.setAttribute('aria-hidden', act ? 'false' : 'true');
-      });
-      count.textContent = `${active + 1} / ${n}`;
-    }
-    function restartBar() {
-      run.classList.remove('run'); void run.offsetWidth;
-      if (playing) run.classList.add('run');
-      run.style.animationPlayState = (hovering || !visible || lb.classList.contains('open')) ? 'paused' : 'running';
-    }
-    function go(dir, manual = true) {
-      active = ((active + dir) % n + n) % n;
-      hx -= dir * stepPx(); strip.style.setProperty('--hx', hx + 'px');
-      layout(); restartBar();
-    }
-    function setPlaying(p) {
-      playing = p; toggle.textContent = p ? 'Pausar' : 'Reproducir';
-      toggle.setAttribute('aria-label', p ? 'Pausar el carrete automático' : 'Reproducir el carrete automático');
-      restartBar();
-    }
-    run.addEventListener('animationend', () => { if (playing) go(1, false); });
-    // Pausa mientras el cursor o el foco están sobre el carrete (sin reiniciar el contador)
-    const syncPause = () => { run.style.animationPlayState = (hovering || !visible || lb.classList.contains('open')) ? 'paused' : 'running'; };
-    reel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; syncPause(); } });
-    reel.addEventListener('pointerleave', () => { hovering = false; syncPause(); });
-    $('.reel-prev', reel).addEventListener('click', () => go(-1));
-    $('.reel-next', reel).addEventListener('click', () => go(1));
-    toggle.addEventListener('click', () => setPlaying(!playing));
-    reel.tabIndex = 0;
-    reel.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } });
-    // Clic: la foto activa se amplía; las vecinas se acercan
-    frames.forEach((f, i) => f.addEventListener('click', () => {
-      if (strip.dataset.drag === '1') return;
-      if (i === active) { const im = $('img', f); lbImg.src = im.src; lbImg.alt = im.alt; lb.classList.add('open'); }
-      else { let off = ((i - active) % n + n) % n; if (off > n / 2) off -= n; go(off < 0 ? -1 : 1); }
-    }));
-    // Deslizar con el dedo o el ratón
-    let sx = null;
-    strip.addEventListener('pointerdown', e => { sx = e.clientX; strip.dataset.drag = '0'; });
-    strip.addEventListener('pointermove', e => { if (sx !== null && Math.abs(e.clientX - sx) > 8) strip.dataset.drag = '1'; });
-    const end = e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); setTimeout(() => { strip.dataset.drag = '0'; }, 0); };
-    strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', () => { sx = null; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; syncPause(); }, { threshold: .3 }).observe(reel);
-    addEventListener('resize', layout);
-    layout(); setPlaying(playing);
+    const wall = $('#wall'), track = $('#track'); if (!wall) return;
+    const n = photos.length, count = $('#wall-count');
+    // Tres copias seguidas: al pasarse de la central se salta una vuelta entera (sin que se note) y el bucle es infinito
+    track.innerHTML = [0, 1, 2].map(c => photos.map((p, i) => `<button type="button" class="pola" aria-label="Ampliar foto ${i + 1} de ${n}"${c !== 1 ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${p.src}" alt="${c !== 1 ? '' : p.alt}" loading="${c === 1 ? 'lazy' : 'eager'}" decoding="async" draggable="false"></button>`).join('')).join('');
+    const items = $$('.pola', track);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x = 0, v = 0, tilt = 0, target = null, dragging = false, raf = 0, last = 0, moved = 0;
+    const vw = () => wall.clientWidth;
+    const period = () => items[n].offsetLeft - items[0].offsetLeft;
+    const snapX = i => vw() / 2 - (items[i].offsetLeft + items[i].offsetWidth / 2);
+    const nearest = (px = x) => { let b = 0, bd = Infinity; items.forEach((_, i) => { const d = Math.abs(snapX(i) - px); if (d < bd) { bd = d; b = i; } }); return b; };
+    const wrap = () => {
+      const p = period(), base = snapX(n);
+      while (x > base + p / 2) { x -= p; if (target !== null) target -= p; }
+      while (x < base - p / 2) { x += p; if (target !== null) target += p; }
+    };
+    const render = () => {
+      track.style.transform = `translate3d(${x}px,0,0)`;
+      track.style.setProperty('--v', tilt.toFixed(2));
+      count.textContent = `${nearest() % n + 1} / ${n}`;
+    };
+    const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const tick = now => {
+      raf = 0;
+      const dt = Math.min(.04, (now - last) / 1000); last = now;
+      if (!dragging) {
+        if (target !== null) {
+          // muelle amortecido hacia la foto elegida
+          v += ((target - x) * 190 - v * 27) * dt; x += v * dt;
+          if (Math.abs(target - x) < .4 && Math.abs(v) < 8) { x = target; v = 0; target = null; }
+        } else {
+          // inercia con rozamiento
+          v *= Math.exp(-dt * 2.6);
+          x += v * dt;
+          if (Math.abs(v) < 45) target = snapX(nearest());
+        }
+      }
+      wrap();
+      tilt += (Math.max(-7, Math.min(7, v / 260)) - tilt) * Math.min(1, dt * 10);
+      render();
+      if (dragging || target !== null || Math.abs(v) > 1 || Math.abs(tilt) > .02) start();
+      else { tilt = 0; render(); }
+    };
+    const goTo = i => { target = snapX(i); if (reduce) { x = target; v = 0; target = null; render(); } else start(); };
+    // Arrastrar con el dedo o el ratón
+    let sx = 0, lx = 0, lt = 0, vel = 0;
+    wall.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      dragging = true; moved = 0; target = null; v = 0; sx = lx = e.clientX; lt = performance.now(); vel = 0;
+      wall.setPointerCapture(e.pointerId); wall.classList.add('grabbing'); start();
+    });
+    wall.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, now = performance.now(), dtm = Math.max(1, now - lt);
+      lx = e.clientX; lt = now; moved = Math.max(moved, Math.abs(e.clientX - sx));
+      x += dx; wrap();
+      vel = vel * .6 + (dx / dtm * 1000) * .4;
+    });
+    const release = e => {
+      if (!dragging) return; dragging = false; wall.classList.remove('grabbing');
+      if (performance.now() - lt > 90) vel = 0;
+      v = Math.max(-4500, Math.min(4500, vel)); if (reduce) v = 0;
+      if (Math.abs(v) < 45) target = snapX(nearest()); else target = null;
+      start();
+    };
+    wall.addEventListener('pointerup', release); wall.addEventListener('pointercancel', release);
+    // Clic = ampliar (solo si no se ha arrastrado)
+    items.forEach(b => b.addEventListener('click', () => { if (moved > 6) return; const im = $('img', b); lbImg.src = im.src; lbImg.alt = im.alt; lb.classList.add('open'); }));
+    // Rueda / trackpad horizontal
+    wall.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); target = null; x -= e.deltaX; v = -e.deltaX * 12; start();
+    }, { passive: false });
+    $('#wall-prev').addEventListener('click', () => goTo(nearest() - 1));
+    $('#wall-next').addEventListener('click', () => goTo(nearest() + 1));
+    wall.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(nearest() - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(nearest() + 1); } });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { x = snapX(n + nearest() % n); target = null; v = 0; render(); }, 100); });
+    items.forEach(im => $('img', im).addEventListener('load', () => { if (!dragging && target === null && Math.abs(v) < 1) { x = snapX(nearest()); render(); } }));
+    x = snapX(n); render();
   })();
 
   /* RSVP */
