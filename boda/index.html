@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idoia & Alejandro · Nuestra boda</title>
-<meta name="description" content="Idoia y Alejandro se casan el 10 de julio de 2027 en La Vallesa de Mandor (Valencia). Te invitamos a celebrarlo con nosotros.">
+<meta name="description" content="Nos casamos el 10 de julio de 2027 en La Vallesa de Mandor (Valencia). Te invitamos a celebrarlo con nosotros.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -61,8 +61,8 @@
   .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.5rem); color: var(--muted); margin: 1.6rem 0 2rem; max-width: 30rem; line-height: 1.4; }
   .when { font-size: .8rem; font-weight: 400; letter-spacing: .25em; text-transform: uppercase; }
   .where { font-size: .8rem; letter-spacing: .15em; color: var(--muted); margin-top: .2rem; }
-  .arch { aspect-ratio: 3/4; border-radius: 999px 999px 8px 8px; overflow: hidden; background: var(--bg2); max-width: 440px; width: 100%; margin-left: auto; }
-  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .arch { background: #fff; padding: 14px 14px 64px; max-width: 420px; width: 100%; margin-left: auto; transform: rotate(2.5deg); box-shadow: 0 2px 4px rgba(60,50,30,.12), 0 22px 45px rgba(60,50,30,.25); }
+  .arch img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; filter: sepia(.12) saturate(.92) contrast(.97); }
   .countdown { display: flex; gap: 2rem; margin: 2.2rem 0; }
   .cd b { display: block; font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
   .cd span { font-size: .65rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
@@ -72,16 +72,12 @@
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; text-align: center; }
     .hero .eyebrow { text-align: center; }
-    .arch { order: -1; margin: 0 auto; max-width: 320px; }
+    .arch { order: -1; margin: 0 auto; max-width: 300px; }
     .tagline { margin-left: auto; margin-right: auto; }
     .countdown { justify-content: center; gap: 1.4rem; }
   }
 
   /* HISTORIA */
-  .couple { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 5rem; padding-top: 3.5rem; border-top: 1px solid var(--line); }
-  .couple h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 2rem; color: var(--accent); margin-bottom: .4rem; }
-  .couple p { color: var(--muted); }
-  @media (max-width: 700px) { .couple { grid-template-columns: 1fr; gap: 2rem; } }
 
   /* LIBRO DE CUENTOS */
   #historia { padding-bottom: 4rem; }
@@ -161,7 +157,8 @@
   .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
   /* DETALLES */
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
   .card { background: var(--paper); border: 1px solid var(--line); padding: 2rem 1.8rem; }
   .card .k { font-size: .68rem; font-weight: 400; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
   .card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.2; margin: .3rem 0 .7rem; }
@@ -241,7 +238,7 @@
       <div>
         <p class="eyebrow">Nos casamos</p>
         <h1 class="names">Idoia <span class="amp">&</span> Alejandro</h1>
-        <p class="tagline">De querernos de lejos, a querernos de cerca siempre</p>
+        <p class="tagline">Las vueltas que da el querer</p>
         <p class="when">10 de julio de 2027</p>
         <p class="where">La Vallesa de Mandor · Riba-roja de Túria, Valencia</p>
         <div class="countdown" aria-label="Cuenta atrás">
@@ -260,15 +257,9 @@
   <section id="historia" class="alt">
     <div class="narrow">
       <p class="eyebrow reveal">Érase una vez…</p>
-      <h2 class="reveal">Su <em>historia</em></h2>
+      <h2 class="reveal">Nuestra <em>historia</em></h2>
     </div>
-    <div id="story" aria-label="Su historia, contada como un cuento"></div>
-    <div class="narrow">
-      <div class="couple">
-        <div class="reveal"><h3>Alejandro</h3><p>Honesto, fiel y cariñoso. Se preocupa por los suyos e intenta dar siempre lo mejor de sí a quienes quiere. Es muy curioso y siempre tiene ganas de aprender algo nuevo: eso se contagia y enriquece cada día a quienes lo rodean.</p></div>
-        <div class="reveal"><h3>Idoia</h3><p>Atenta, muy emocional y familiar. Siempre quiere pasar más tiempo con su gente, y nunca le parece suficiente lo que da a quienes quiere. Exigente, sobre todo consigo misma, y fiel a sus principios: no quiere defraudar ni a los suyos ni a sí misma.</p></div>
-      </div>
-    </div>
+    <div id="story" aria-label="Nuestra historia, contada como un cuento"></div>
   </section>
 
   <!-- FOTOS -->
@@ -276,7 +267,7 @@
     <div class="wrap">
       <p class="eyebrow reveal">Algunos momentos por el camino</p>
       <h2 class="reveal">Nosotros</h2>
-      <div class="reel" id="reel" role="region" aria-roledescription="carrusel" aria-label="Fotos de Idoia y Alejandro"></div>
+      <div class="reel" id="reel" role="region" aria-roledescription="carrusel" aria-label="Fotos de nosotros"></div>
     </div>
   </section>
 
@@ -288,10 +279,8 @@
       <div class="cards">
         <div class="card reveal"><div class="k">18:30 h</div><h3>Ceremonia y fiesta</h3><p><b>La Vallesa de Mandor</b><br>Ctra. San Antonio–Ribarroja, km 4,7<br>46190 Riba-roja de Túria, Valencia.<br>Ceremonia, cóctel, cena y baile en el mismo lugar. Hay aparcamiento.</p><a class="link" href="https://maps.app.goo.gl/NP1rLzx4GsMfaiD57?g_st=ic" target="_blank" rel="noopener">Ver mapa</a></div>
         <div class="card reveal"><div class="k">Desde Valencia</div><h3>Autobuses</h3><p>Habrá autobuses de ida y vuelta desde Valencia centro. Todavía estamos cerrando el punto y la hora de salida: te avisaremos.<br>Vuelta: aprox. a la 1:30 h y a las 5:00 h.</p></div>
-        <div class="card reveal"><div class="k">Libre</div><h3>Vestimenta</h3><p><b>No hay código.</b> Ven guapísimo/a y como te sientas más a gusto, tú mismo/a. Lo único: deja el blanco para nosotros.</p></div>
-        <div class="card reveal"><div class="k">Todos invitados</div><h3>Niños y menús</h3><p>Los niños y niñas están más que invitados y tendrán menú infantil. También habrá menú vegetariano y menús adaptados a cualquier intolerancia o alergia (gluten, etc.).<br>Cada invitación es personal: no incluye acompañante adicional.</p></div>
-        <div class="card reveal"><div class="k">Viernes 9 de julio · 18 h aprox.</div><h3>Preboda</h3><p>En un chiringuito de la <b>Playa de la Patacona</b> (aún por decidir cuál), de 18 a 19 h aprox. Un encuentro casual y divertido para conocernos todos antes del gran día.</p></div>
-        <div class="card reveal"><div class="k">Compartir</div><h3>Regalo</h3><p>Nuestro mayor regalo es compartirlo con nuestra gente: que estés en este gran día y lo disfrutemos todos juntos.<br>Si además quieres colaborar en esta maravillosa aventura, te dejamos la manera de hacerlo: <b>número de cuenta muy pronto</b>.</p></div>
+        <div class="card reveal"><div class="k">Libre</div><h3>Vestimenta</h3><p><b>No hay código.</b> Ven guapísimo/a y como te sientas más a gusto, tú mismo/a.</p></div>
+        <div class="card reveal"><p>Nuestro mayor regalo es compartirlo con nuestra gente: que estés en este gran día y lo disfrutemos todos juntos.<br>Si además quieres colaborar en esta maravillosa aventura, te dejamos la manera de hacerlo: <b>número de cuenta muy pronto</b>.</p></div>
       </div>
     </div>
   </section>
@@ -317,7 +306,7 @@
   <!-- RSVP -->
   <section id="confirmar" class="alt">
     <div class="narrow" style="max-width:600px">
-      <p class="eyebrow reveal">Confirma antes del 10 de junio de 2027</p>
+      <p class="eyebrow reveal">Confirma tu asistencia</p>
       <h2 class="reveal">¿Vienes?</h2>
       <div class="form reveal">
         <form id="rsvp" autocomplete="off">
@@ -617,14 +606,14 @@
   ];
 
   const stories = [
-    { date: '22 julio 2015', title: 'Se conocen', text: 'Con 17 años, en Castelldefels. Alejandro pasaba unos días en casa de Marcos, primo de Idoia y uno de sus mejores amigos. Ese verano se cruzaron por primera vez.', alt: 'Dos jóvenes caminan uno hacia el otro por el paseo marítimo de Castelldefels' },
-    { date: '22 julio 2015', title: 'El banquito', text: 'Se encontraron por casualidad en el paseo marítimo, cada uno por su lado, y se sentaron en un banquito de cara al mar. Hablaron durante horas, como si se conocieran de siempre. Ese fue su flechazo.', alt: 'Dos jóvenes sentados en un banco mirando el mar al atardecer' },
-    { date: '28 diciembre 2015', title: 'El primer beso', text: 'Tras meses de Skype y conversaciones a todas horas, Idoia pasó un día en Zaragoza para volver a verse. Allí llegó el primer beso y la decisión de empezar una relación a distancia Múnich–Barcelona.', alt: 'La pareja junto al río Ebro, con la Basílica del Pilar y el Puente de Piedra iluminados al anochecer' },
-    { date: 'Primer verano', title: 'Sus escapadas', text: 'Salou fue la primera. Pero la de verdad fue París: el regalo de Alejandro por el primer cumpleaños que pasaron juntos.', alt: 'La pareja ante la torre Eiffel vista desde el Trocadéro, con las fuentes delante y un avión en el cielo' },
-    { date: 'Verano 2023', title: 'Se acaba la distancia', text: 'Tras casi ocho años entre Múnich, Barcelona, Valencia, París y Chicago, Idoia se mudó a Valencia. El primer año vivieron en pisos distintos.', alt: 'La pareja en la plaza de la Virgen de Valencia, con el Miguelete y la catedral al fondo' },
-    { date: 'Junio 2024', title: 'Su hogar', text: 'Consiguieron su primer pisito y construyeron su hogar juntos. Empezaron los mejores años de su relación: todo con lo que habían soñado estaba ocurriendo.', alt: 'En la terraza de su ático, Alejandro hace la paella mientras Idoia espera sentada a la mesa' },
-    { date: 'Antes de Torino', title: 'La pedida', text: 'En plena mudanza a Italia, se escaparon un par de días a la montaña. Alejandro preparó una gincana con nueve cartas, una por cada etapa de su historia, y en la última, a la luz de la luna y las estrellas, se arrodilló. Idoia dijo que sí.', alt: 'Alejandro arrodillado con el anillo en una terraza, bajo la luna y las estrellas', photo: ['fotos/foto6.jpg', 'Idoia y Alejandro el día de la pedida, enseñando el anillo'] },
-    { date: '10 julio 2027', title: 'El gran día', text: 'Y ahora quieren celebrarlo contigo. Gracias por ser parte de su historia.', alt: 'La pareja de frente, cogida de la mano entre dos columnas de flores, con humo blanco y setos de jardín al fondo' },
+    { date: '22 julio 2015', title: 'Se conocen', text: 'Con 17 años, en Castelldefels. Alejandro pasaba unos días en casa de Marcos, primo de Idoia y uno de sus mejores amigos. Ese verano nos cruzamos por primera vez.', alt: 'Dos jóvenes caminan uno hacia el otro por el paseo marítimo de Castelldefels' },
+    { date: '22 julio 2015', title: 'El banquito', text: 'Nos encontramos por casualidad en el paseo marítimo, cada uno por su lado, y nos sentamos en un banquito de cara al mar. Hablamos durante horas, como si nos conociéramos de siempre. Ese fue nuestro flechazo.', alt: 'Dos jóvenes sentados en un banco mirando el mar al atardecer' },
+    { date: '28 diciembre 2015', title: 'El primer beso', text: 'Tras meses de Skype y conversaciones a todas horas, Idoia pasó un día en Zaragoza para volver a vernos. Allí llegó el primer beso y la decisión de empezar una relación a distancia Múnich–Barcelona.', alt: 'La pareja junto al río Ebro, con la Basílica del Pilar y el Puente de Piedra iluminados al anochecer' },
+    { date: 'Primer verano', title: 'Nuestras escapadas', text: 'Salou fue la primera. Pero la de verdad fue París: el regalo de Alejandro por el primer cumpleaños que pasamos juntos.', alt: 'La pareja ante la torre Eiffel vista desde el Trocadéro, con las fuentes delante y un avión en el cielo' },
+    { date: 'Verano 2023', title: 'Se acaba la distancia', text: 'Tras casi ocho años entre Múnich, Barcelona, Valencia, París y Chicago, Idoia se mudó a Valencia. El primer año vivimos en pisos distintos.', alt: 'La pareja en la plaza de la Virgen de Valencia, con el Miguelete y la catedral al fondo' },
+    { date: 'Junio 2024', title: 'Nuestro hogar', text: 'Conseguimos nuestro primer pisito y construimos nuestro hogar juntos. Empezaron los mejores años de nuestra relación: todo con lo que habíamos soñado estaba ocurriendo.', alt: 'En la terraza de su ático, Alejandro hace la paella mientras Idoia espera sentada a la mesa' },
+    { date: 'Antes de Torino', title: 'La pedida', text: 'En plena mudanza a Italia, nos escapamos un par de días a la montaña. Alejandro preparó una gincana con nueve cartas, una por cada etapa de nuestra historia, y en la última, a la luz de la luna y las estrellas, se arrodilló. Idoia dijo que sí.', alt: 'Alejandro arrodillado con el anillo en una terraza, bajo la luna y las estrellas' },
+    { date: '10 julio 2027', title: 'El gran día', text: 'Y ahora queremos celebrarlo contigo. Gracias por ser parte de nuestra historia.', alt: 'La pareja de frente, cogida de la mano entre dos columnas de flores, con humo blanco y setos de jardín al fondo' },
   ];
 
   const art = (i) => `<div class="art"><svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${stories[i].alt}">${scenes[i]()}</svg>${stories[i].photo ? `<div class="polaroid"><img src="${stories[i].photo[0]}" alt="${stories[i].photo[1]}" loading="lazy"></div>` : ''}</div>`;
